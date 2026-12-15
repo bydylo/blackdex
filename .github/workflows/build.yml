@@ -21,13 +21,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and CMake
+      - name: Install NDK and CMake via pre-installed SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "ndk;21.4.7075529" "cmake;3.10.2.4988404"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | $SDKMANAGER --licenses > /dev/null
+          $SDKMANAGER "ndk;21.4.7075529" "cmake;3.10.2.4988404"
 
       - name: Switch to JDK 11 (for Gradle build)
         uses: actions/setup-java@v4
@@ -46,3 +44,4 @@ jobs:
         with:
           name: BlackDex-APKs
           path: app/build/outputs/apk/**/*.apk
+
